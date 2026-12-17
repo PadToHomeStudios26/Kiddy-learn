@@ -1,1 +1,9 @@
-placeholder
+{
+  "name": "kiddy-learn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kiddy Learn by Pad To Home Studios",
+  "dependencies": {
+    "openai": "^4.80.0"
+  }
+}
