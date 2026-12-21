@@ -1,26 +1,27 @@
 Kiddy Learn
 
-Kiddy Learn ist eine spielerische Lernplattform von Pad To Home Studios. Die Startseite ist eine Lernwelt mit einem aufeinander aufbauenden Lernpfad, kein Dashboard.
+KI-Anbieter selbst einrichten
 
-Enthalten
+In Kiddy Learn unter Einstellungen kannst du Anbieter, API-Key, Base-URL und Modell selbst auswählen und eintragen.
 
-•	Lernpfade mit Lektionen, Erklärungen, Beispielen und Quizfragen
-•	Mathematik, Deutsch, Englisch und Biologie als Startfächer
-•	Freischaltung der nächsten Station nach Abschluss der vorherigen Lektion
-•	XP, Level und lokal gespeicherter Fortschritt
-•	Figuren: Kiddy, Fynn, Professor Owl und Mira
-•	Karteikarten sowie Foto-Upload an den KI-Tutor
-•	Responsive Darstellung für iPad, Mobilgeräte und Desktop
-•	Lernpfade und Quizze funktionieren ohne KI-Schlüssel offline
+Vorlagen: OpenAI, OpenRouter, Groq, Together AI, DeepSeek, Mistral, Google Gemini (OpenAI-kompatibler Endpunkt), Cerebras, Fireworks AI und xAI. Alle Werte bleiben editierbar. Für andere Anbieter wähle Eigener Anbieter / OpenAI-kompatibel.
 
-Vercel-KI einrichten
+Base-URL
 
-Das Backend nutzt eine OpenAI-kompatible Chat-Completions-API. In Vercel unter Project Settings → Environment Variables eintragen:
+Trage die Basisadresse ein, nicht den vollständigen /chat/completions-Pfad. Beispiele:
 
-•	AI_API_KEY: API-Schlüssel des gewünschten Anbieters
-•	AI_BASE_URL: API-Basisadresse, z. B. https://api.openai.com/v1
-•	AI_MODEL: Modellname des Anbieters
+•	OpenAI: https://api.openai.com/v1
+•	OpenRouter: https://openrouter.ai/api/v1
+•	Groq: https://api.groq.com/openai/v1
+•	DeepSeek: https://api.deepseek.com/v1
+•	Gemini: https://generativelanguage.googleapis.com/v1beta/openai
 
-Die alten Variablen OPENAI_API_KEY und OPENAI_MODEL werden als Fallback weiter akzeptiert. Schlüssel niemals in index.html eintragen.
+Kiddy ergänzt /chat/completions automatisch und bereinigt einen versehentlich eingefügten vollständigen Endpunkt.
 
-Nicht jeder kompatible Anbieter unterstützt Bild-Eingaben. Die Fotoanalyse erfordert ein Vision-fähiges Modell. PDF-Import ist in dieser Version noch nicht enthalten.
+Speicherung und Sicherheit
+
+Der API-Key wird lokal im Browser-Speicher gespeichert und bei Anfragen an dein Vercel-Backend gesendet. Nutze das nicht auf gemeinsam genutzten Geräten. Der Key steht nicht im Quellcode. In den Einstellungen kannst du die gespeicherten Daten zurücksetzen.
+
+Das Backend unterstützt Anbieter mit einer OpenAI-kompatiblen Chat-Completions-API. Anbieter mit einer anderen API benötigen einen kompatiblen Gateway-Endpunkt. Bildanalyse erfordert Vision-Unterstützung beim gewählten Modell.
+
+Keine Vercel-KI-Umgebungsvariablen sind erforderlich, wenn die Zugangsdaten in der App eingetragen werden. Optional bleiben AI_API_KEY, AI_BASE_URL, AI_MODEL sowie OPENAI_API_KEY und OPENAI_MODEL als Fallback verfügbar.
