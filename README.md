@@ -1,40 +1,26 @@
-# Kiddy Learn · Pad To Home Studios
+Kiddy Learn
 
-Kiddy Learn ist eine responsive Lern-App mit animiertem Katzen-Maskottchen, Lernpfad, Quizzen, XP/Leveln, Profil, Foto-Upload und optionalem KI-Lerncoach.
+Kiddy Learn ist eine spielerische Lernplattform von Pad To Home Studios. Die Startseite ist eine Lernwelt mit einem aufeinander aufbauenden Lernpfad, kein Dashboard.
 
-## Dateien
-- `index.html`: komplette Browser-App. Lernpfad, Quiz, Fortschritt und Profil funktionieren lokal.
-- `api/chat.js`: sichere serverseitige KI-Route für Text- und Bildanfragen.
-- `package.json`: OpenAI-SDK-Abhängigkeit.
-- `vercel.json`: Vercel-Funktionskonfiguration.
+Enthalten
 
-## Lokal testen
-Die statischen Teile kannst du durch Öffnen von `index.html` testen. Für die KI muss die App über Vercel laufen, weil die API-Route nicht durch direktes Öffnen der HTML-Datei ausgeführt wird.
+•	Lernpfade mit Lektionen, Erklärungen, Beispielen und Quizfragen
+•	Mathematik, Deutsch, Englisch und Biologie als Startfächer
+•	Freischaltung der nächsten Station nach Abschluss der vorherigen Lektion
+•	XP, Level und lokal gespeicherter Fortschritt
+•	Figuren: Kiddy, Fynn, Professor Owl und Mira
+•	Karteikarten sowie Foto-Upload an den KI-Tutor
+•	Responsive Darstellung für iPad, Mobilgeräte und Desktop
+•	Lernpfade und Quizze funktionieren ohne KI-Schlüssel offline
 
-## Auf GitHub hochladen
-Lege diese Dateien im Hauptverzeichnis deines Repositorys ab:
-- `index.html`
-- `package.json`
-- `vercel.json`
-- Ordner `api` mit `chat.js`
+Vercel-KI einrichten
 
-Die HTML-App muss `index.html` heißen und im Root liegen, nicht im README.
+Das Backend nutzt eine OpenAI-kompatible Chat-Completions-API. In Vercel unter Project Settings → Environment Variables eintragen:
 
-## Vercel verbinden
-1. Importiere das GitHub-Repository in Vercel oder verbinde das bestehende Projekt.
-2. In Vercel unter **Settings → Environment Variables** die Variable `OPENAI_API_KEY` hinzufügen.
-3. Optional: `OPENAI_MODEL` auf ein von deinem API-Konto unterstütztes Vision-fähiges Modell setzen. Standard ist `gpt-4o-mini`.
-4. Neu deployen.
+•	AI_API_KEY: API-Schlüssel des gewünschten Anbieters
+•	AI_BASE_URL: API-Basisadresse, z. B. https://api.openai.com/v1
+•	AI_MODEL: Modellname des Anbieters
 
-**Wichtig:** Den API-Schlüssel niemals in `index.html`, GitHub-Dateien oder öffentlich sichtbaren Code schreiben. Nur als Vercel-Environment-Variable speichern. API-Nutzung kann Kosten und Limits verursachen. „Kostenlos und unbegrenzt“ kann deshalb nicht garantiert werden.
+Die alten Variablen OPENAI_API_KEY und OPENAI_MODEL werden als Fallback weiter akzeptiert. Schlüssel niemals in index.html eintragen.
 
-## Aktueller Funktionsumfang und Grenzen
-- Lernpfad, Quizze, XP, Level, Abzeichen, Profil und einfache Karteikarten funktionieren im Browser.
-- Fortschritt wird aktuell nur lokal im Browser (`localStorage`) gespeichert. Es gibt noch keine Benutzerkonten, Datenbank oder Synchronisierung zwischen Geräten.
-- Die Bildvorschau funktioniert lokal. Für echte Bildanalyse wird das Bild an `/api/chat` gesendet.
-- Die KI benötigt einen gültigen OpenAI-API-Schlüssel und ein Vercel-Deployment.
-- Die Beispiel-Lernfragen sind Startinhalte. Eine automatische Lehrplan-Anpassung oder garantierte Notenverbesserung gibt es noch nicht.
-- Das SVG-Katzenmaskottchen ist eine erste gezeichnete Umsetzung. Wenn du das exakte Kiddy-Referenzbild verwenden möchtest, ersetze das SVG in `index.html` durch deine freigegebene Originalgrafik.
-
-## Datenschutz
-Lade keine sensiblen oder fremden personenbezogenen Daten hoch. Bilder werden für die KI-Funktion an deinen eingerichteten Server und den KI-Anbieter übertragen. Informiere Nutzer darüber und ergänze vor einem öffentlichen Start eine passende Datenschutzerklärung, Alters-/Einwilligungsprüfung und Missbrauchsschutz.
+Nicht jeder kompatible Anbieter unterstützt Bild-Eingaben. Die Fotoanalyse erfordert ein Vision-fähiges Modell. PDF-Import ist in dieser Version noch nicht enthalten.
