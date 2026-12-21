@@ -1,9 +1,6 @@
 {
-  "name": "kiddy-learn",
+  "name": "kiddy-learn-static",
   "version": "1.0.0",
   "private": true,
-  "description": "Kiddy Learn by Pad To Home Studios",
-  "dependencies": {
-    "openai": "^4.80.0"
-  }
+  "description": "Kiddy Learn by Pad To Home Studios - static browser app"
 }
